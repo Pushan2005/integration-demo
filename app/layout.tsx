@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import { UserHeader } from "@/components/user-header";
 
 export const metadata: Metadata = {
     title: "Integration demo",
@@ -30,7 +31,10 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-            <body className="font-sans antialiased">{children}</body>
+            <body className="font-sans antialiased">
+                <UserHeader />
+                {children}
+            </body>
         </html>
     );
 }

@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 export async function login(formData: FormData) {
@@ -30,4 +31,6 @@ export async function logout() {
         console.error("Logout error:", error);
         redirect("/error");
     }
+    revalidatePath("/");
+    redirect("/login");
 }
