@@ -1,4 +1,4 @@
-import { GrievanceTickets } from "@/components/grievance-ticket";
+import { GrievanceTicketsContainer } from "@/components/grievance-tickets-container";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
@@ -25,7 +25,7 @@ export default async function Home() {
 
     return (
         <main className="min-h-screen bg-background">
-            <GrievanceTickets initialTickets={tickets} />
+            <GrievanceTicketsContainer initialTickets={tickets} />
         </main>
     );
 }
